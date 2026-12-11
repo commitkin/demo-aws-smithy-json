@@ -41,7 +41,8 @@ jobs:
       COMMITKIN_RUST_PREPARED: "false"
       COMMITKIN_RUST_POSTGRES: ""
       COMMITKIN_RUST_SETUP: ""
-      COMMITKIN_RUST_BUILD_SETUP: ""
+      # Cargo generates this reserved name when repackaging a published crate.
+      COMMITKIN_RUST_BUILD_SETUP: rm -f Cargo.toml.orig
       COMMITKIN_RUBYGEMS_IMAGE: ruby:4.0.10-bookworm
       COMMITKIN_RUBYGEMS_PREPARED: "false"
       COMMITKIN_RUBYGEMS_POSTGRES: ""
