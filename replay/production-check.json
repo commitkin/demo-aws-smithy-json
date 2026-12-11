@@ -1,0 +1,75 @@
+{
+  "pr": "https://github.com/commitkin/demo-aws-smithy-types/pull/1",
+  "check": "https://github.com/commitkin/demo-aws-smithy-types/pull/1/checks?check_run_id=150004800344",
+  "check_api": "https://api.github.com/repos/commitkin/demo-aws-smithy-types/check-runs/150004800344",
+  "app": {
+    "id": 2043789,
+    "slug": "commitkin",
+    "url": "https://github.com/apps/commitkin"
+  },
+  "status": "completed",
+  "conclusion": "failure",
+  "completed_at": "2026-12-11T13:23:40Z",
+  "summary": "A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.",
+  "base": "8d795f4f82f0193242f016fb70e7842955165eab",
+  "head": "042ec64830bfdc6deaaeb218665f8679f19c55de",
+  "merge": "e8c5aa8997fa08009d738ceee8ecb828096fb859",
+  "jobs": {
+    "verification": {
+      "url": "https://github.com/commitkin/demo-aws-smithy-json/actions/runs/48791100250/job/150004086087",
+      "conclusion": "success",
+      "workflow_sha": "85c3ad658f28027518c474c411697ef69a36e596"
+    },
+    "comparison": {
+      "url": "https://github.com/commitkin/demo-aws-smithy-json/actions/runs/48791311627/job/150004823839",
+      "conclusion": "success",
+      "workflow_sha": "85c3ad658f28027518c474c411697ef69a36e596"
+    },
+    "published_controls": {
+      "url": "https://github.com/commitkin/demo-aws-smithy-json/actions/runs/48790564005/job/150002215054",
+      "conclusion": "success",
+      "workflow_sha": "668fd72dbb417cd60e237856ee0512fca2c70b1a"
+    }
+  },
+  "attempts": [
+    {
+      "artifact": "e28fe374646dff4f38157a28c4c89458c7d6f256be5530b3e3db60b832e45a2e",
+      "installed": "e28fe374646dff4f38157a28c4c89458c7d6f256be5530b3e3db60b832e45a2e",
+      "dependencies": "210b27793c60078a377508de52543521f83dc17c2fc4446f0b0c32456e20aa13",
+      "selected_version": "1.6.3",
+      "passed": 127,
+      "failures": []
+    },
+    {
+      "artifact": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56",
+      "installed": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56",
+      "dependencies": "210b27793c60078a377508de52543521f83dc17c2fc4446f0b0c32456e20aa13",
+      "selected_version": "1.7.0",
+      "passed": 0,
+      "failures": [
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/codec/deserializer.rs:707:37: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:323:33: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:798:37: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:805:34: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/serialize.rs:36:15: E0004 non-exhaustive patterns: `&_` not covered"
+      ]
+    },
+    {
+      "artifact": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56",
+      "installed": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56",
+      "dependencies": "210b27793c60078a377508de52543521f83dc17c2fc4446f0b0c32456e20aa13",
+      "selected_version": "1.7.0",
+      "passed": 0,
+      "failures": [
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/codec/deserializer.rs:707:37: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:323:33: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:798:37: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:805:34: E0308 mismatched types",
+        "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/serialize.rs:36:15: E0004 non-exhaustive patterns: `&_` not covered"
+      ]
+    }
+  ],
+  "verdict": "regression",
+  "reason": "candidate_failed",
+  "consumer_sha": "85c3ad658f28027518c474c411697ef69a36e596"
+}

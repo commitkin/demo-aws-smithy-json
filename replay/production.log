@@ -1,0 +1,69 @@
+COMMITKIN_PACKAGE {"artifact": "e28fe374646dff4f38157a28c4c89458c7d6f256be5530b3e3db60b832e45a2e", "installed": "e28fe374646dff4f38157a28c4c89458c7d6f256be5530b3e3db60b832e45a2e", "dependencies": "210b27793c60078a377508de52543521f83dc17c2fc4446f0b0c32456e20aa13", "selected_version": "1.6.3"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"passed": 127, "failures": []}
+COMMITKIN_PACKAGE {"artifact": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56", "installed": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56", "dependencies": "210b27793c60078a377508de52543521f83dc17c2fc4446f0b0c32456e20aa13", "selected_version": "1.7.0"}
+COMMITKIN_TEST_START
+cargo |  93 |     Object(DocumentObject),
+cargo |     |     ^^^^^^
+cargo | help: call `Into::into` on this expression to convert `std::collections::HashMap<_, _>` into `DocumentObject`
+cargo |     |
+cargo | 805 |                 Document::Object(HashMap::new().into()),
+cargo |     |                                                +++++++
+cargo |
+cargo | error[E0004]: non-exhaustive patterns: `&_` not covered
+cargo |   --> src/serialize.rs:36:15
+cargo |    |
+cargo | 36 |         match value {
+cargo |    |               ^^^^^ pattern `&_` not covered
+cargo |    |
+cargo | note: `aws_smithy_types::Document` defined here
+cargo |   --> /tmp/commitkin-crate/src/document/mod.rs:91:1
+cargo |    |
+cargo | 91 | pub enum Document {
+cargo |    | ^^^^^^^^^^^^^^^^^
+cargo |    = note: the matched value is of type `&aws_smithy_types::Document`
+cargo |    = note: `aws_smithy_types::Document` is marked as non-exhaustive, so a wildcard `_` is necessary to match exhaustively
+cargo | help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+cargo |    |
+cargo | 54 ~             Document::String(value) => self.string(value),
+cargo | 55 ~             &_ => todo!(),
+cargo |    |
+cargo |
+cargo | Some errors have detailed explanations: E0004, E0308.
+cargo | For more information about an error, try `rustc --explain E0004`.
+cargo | warning: `aws-smithy-json` (lib test) generated 1 warning (1 duplicate)
+cargo | error: could not compile `aws-smithy-json` (lib test) due to 5 previous errors; 1 warning emitted
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 aws_smithy_json \u00b7 src/codec/deserializer.rs:707:37: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:323:33: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:798:37: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:805:34: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/serialize.rs:36:15: E0004 non-exhaustive patterns: `&_` not covered"]}
+COMMITKIN_PACKAGE {"artifact": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56", "installed": "afdcebab64e692f5180605d016a1195a5fca491649e91036415ee4a1a427df56", "dependencies": "210b27793c60078a377508de52543521f83dc17c2fc4446f0b0c32456e20aa13", "selected_version": "1.7.0"}
+COMMITKIN_TEST_START
+cargo |  93 |     Object(DocumentObject),
+cargo |     |     ^^^^^^
+cargo | help: call `Into::into` on this expression to convert `std::collections::HashMap<_, _>` into `DocumentObject`
+cargo |     |
+cargo | 805 |                 Document::Object(HashMap::new().into()),
+cargo |     |                                                +++++++
+cargo |
+cargo | error[E0004]: non-exhaustive patterns: `&_` not covered
+cargo |   --> src/serialize.rs:36:15
+cargo |    |
+cargo | 36 |         match value {
+cargo |    |               ^^^^^ pattern `&_` not covered
+cargo |    |
+cargo | note: `aws_smithy_types::Document` defined here
+cargo |   --> /tmp/commitkin-crate/src/document/mod.rs:91:1
+cargo |    |
+cargo | 91 | pub enum Document {
+cargo |    | ^^^^^^^^^^^^^^^^^
+cargo |    = note: the matched value is of type `&aws_smithy_types::Document`
+cargo |    = note: `aws_smithy_types::Document` is marked as non-exhaustive, so a wildcard `_` is necessary to match exhaustively
+cargo | help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+cargo |    |
+cargo | 54 ~             Document::String(value) => self.string(value),
+cargo | 55 ~             &_ => todo!(),
+cargo |    |
+cargo |
+cargo | Some errors have detailed explanations: E0004, E0308.
+cargo | For more information about an error, try `rustc --explain E0004`.
+cargo | warning: `aws-smithy-json` (lib test) generated 1 warning (1 duplicate)
+cargo | error: could not compile `aws-smithy-json` (lib test) due to 5 previous errors; 1 warning emitted
+COMMITKIN_RESULTS {"passed": 0, "failures": ["Downstream build failed \u00b7 aws_smithy_json \u00b7 src/codec/deserializer.rs:707:37: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:323:33: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:798:37: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/deserialize/token.rs:805:34: E0308 mismatched types", "Downstream build failed \u00b7 aws_smithy_json \u00b7 src/serialize.rs:36:15: E0004 non-exhaustive patterns: `&_` not covered"]}

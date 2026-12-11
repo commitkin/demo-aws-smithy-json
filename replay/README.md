@@ -4,6 +4,8 @@ The published `aws-sdk-s3 1.146.1` library depended on `aws-smithy-json 0.63.0`.
 
 ## What the App tests
 
+The [production App check](https://github.com/commitkin/demo-aws-smithy-types/pull/1/checks?check_run_id=150004800344) recorded 127 passing tests on the baseline. On both candidate attempts, Rust rejected the two reported constructors at `codec/deserializer.rs:707` and `deserialize/token.rs:323` (E0308) and the match at `serialize.rs:36` (E0004). Compiling the unit tests also exposed the same constructor error at two test call sites, lines 798 and 805. All three attempts selected the packaged producer and recorded the same dependency fingerprint. [Comparison job](https://github.com/commitkin/demo-aws-smithy-json/actions/runs/48791311627/job/150004823839) · [Signed-out runner log](production.log) · [Check identity, revisions, and digests](production-check.json)
+
 Commitkin tests the published JSON crate's own `cargo test --lib` command on a single frozen downstream commit. Its source and tests are unmodified. We updated the shipped consumer lock from types 1.6.1 to the maintainers' recommended 1.6.3 baseline and pinned indexmap 2.14.1 as a demo dev dependency so the offline runner can build both sides.
 
 The [producer PR](https://github.com/commitkin/demo-aws-smithy-types/pull/1) reconstructs standalone crates from the checksummed 1.6.3 and 1.7.0 releases. Its baseline manifest already declares the candidate's indexmap dependency, so a change to the dependency graph cannot account for the regression. Both complete `src/` trees match [upstream PR 4721](https://github.com/smithy-lang/smithy-rs/pull/4721) before and after the change. The candidate also matches the release tag. Both crates retain their upstream Apache-2.0 licenses.
@@ -15,6 +17,8 @@ The [producer PR](https://github.com/commitkin/demo-aws-smithy-types/pull/1) rec
 | September 14 release | `4f57319f1bfbeb74a27f84db1c2d13e924e90567` | `7eb8baca69bf7572dd97d45b51dd409545923aaf` |
 
 ## Reproduce the S3 build and compatible release
+
+On Linux, S3 compiled with its shipped dependency versions. With the reported S3 dependency versions, the build stopped on exactly the three errors in the original issue. The compatible JSON release passed 262 library tests with one ignored. [Controls job](https://github.com/commitkin/demo-aws-smithy-json/actions/runs/48790564005/job/150002215054) · [Signed-out S3 compiler log](s3-controls.log)
 
 From the root of this repository, run the same command as the [public controls workflow](../.github/workflows/historical-controls.yml).
 
